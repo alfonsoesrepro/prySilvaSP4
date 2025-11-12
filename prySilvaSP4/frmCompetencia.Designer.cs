@@ -28,7 +28,8 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmCompetencia));
             lblParticipantes = new Label();
             lblPosiciones = new Label();
             dgvPosiciones = new DataGridView();
@@ -215,13 +216,14 @@
             cmdSalir.TabIndex = 9;
             cmdSalir.Text = "&Salir";
             cmdSalir.UseVisualStyleBackColor = true;
+            cmdSalir.Click += cmdSalir_Click;
             // 
             // dgvParticipantes
             // 
             dgvParticipantes.AllowUserToAddRows = false;
             dgvParticipantes.AllowUserToDeleteRows = false;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(224, 224, 224);
-            dgvParticipantes.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle2.BackColor = Color.FromArgb(224, 224, 224);
+            dgvParticipantes.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle2;
             dgvParticipantes.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvParticipantes.Columns.AddRange(new DataGridViewColumn[] { clmNumero, clmNombre, clmPais });
             dgvParticipantes.Location = new Point(12, 27);
@@ -262,7 +264,11 @@
             Controls.Add(dgvPosiciones);
             Controls.Add(lblParticipantes);
             Controls.Add(dgvParticipantes);
+            FormBorderStyle = FormBorderStyle.Fixed3D;
+            Icon = (Icon)resources.GetObject("$this.Icon");
+            MaximizeBox = false;
             Name = "frmCompetencia";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "Triatlón";
             Load += frmCompetencia_Load;
             ((System.ComponentModel.ISupportInitialize)dgvPosiciones).EndInit();
